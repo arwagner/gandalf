@@ -1,20 +1,30 @@
-import { useEffect, useState } from "react";
-
-type Status = "checking" | "ok" | "down";
+import { Navigate, Route, Routes } from "react-router";
+import { useAuth } from "./auth";
+import { ChangePasswordPage } from "./pages/ChangePasswordPage";
+import { HomePage } from "./pages/HomePage";
+import { LoginPage } from "./pages/LoginPage";
+import { SignupPage } from "./pages/SignupPage";
 
 export function App() {
-  const [status, setStatus] = useState<Status>("checking");
+  const { user } = useAuth();
 
-  useEffect(() => {
-    fetch("/api/health")
-      .then((res) => setStatus(res.ok ? "ok" : "down"))
-      .catch(() => setStatus("down"));
-  }, []);
+  if (user === undefined) return <p className="loading">Loading…</p>;
 
   return (
-    <main>
-      <h1>Gandalf</h1>
-      <p>Server: {status}</p>
-    </main>
+    <Routes>
+      {user ? (
+        <>
+          <Route path="/" element={<HomePage user={user} />} />
+          <Route path="/account/password" element={<ChangePasswordPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </>
+      ) : (
+        <>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="*" element={<Navigate to="/login" replace />} />
+        </>
+      )}
+    </Routes>
   );
 }

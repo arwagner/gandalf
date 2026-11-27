@@ -1,0 +1,57 @@
+:root {
+  --bg: #f6f4ef;
+  --card: #ffffff;
+  --text: #1f1d1a;
+  --muted: #6b665d;
+  --border: #ddd8cc;
+  --accent: #5b3fa8;
+  --accent-text: #ffffff;
+  --error: #b3261e;
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17161a;
+    --card: #222127;
+    --text: #ecebee;
+    --muted: #a3a0aa;
+    --border: #3a3842;
+    --accent: #a48cf0;
+    --accent-text: #17161a;
+    --error: #ff8a80;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+a { color: var(--accent); }
+
+.loading { text-align: center; margin-top: 30vh; color: var(--muted); }
+
+.auth { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.card {
+  width: 100%; max-width: 380px; background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 16px;
+}
+.brand, .card .brand { margin: 0; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; color: var(--accent); }
+.card h1 { margin: 0; font-size: 1.5rem; }
+.card p { margin: 0; color: var(--muted); line-height: 1.4; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; font-weight: 500; }
+input {
+  font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text);
+}
+input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hint { font-size: 0.85rem; margin-top: -8px !important; }
+.error { color: var(--error) !important; font-size: 0.9rem; }
+button[type="submit"] {
+  font: inherit; font-weight: 600; padding: 10px; border: 0; border-radius: 8px;
+  background: var(--accent); color: var(--accent-text); cursor: pointer;
+}
+button:disabled { opacity: 0.6; cursor: default; }
+.footer { display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: var(--muted); align-items: center; }
+
+.home { max-width: 960px; margin: 0 auto; padding: 16px; }
+.home header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--muted); }
+button.link { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; text-decoration: underline; }
+.account { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
