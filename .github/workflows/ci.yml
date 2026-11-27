@@ -1,8 +1,7 @@
 name: ci
 on:
+  # Pushes to main run the same checks in the deploy workflow.
   pull_request:
-  push:
-    branches: [main]
 permissions:
   contents: read
 jobs:
