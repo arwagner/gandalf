@@ -12,6 +12,8 @@ mkdirSync(dirname(dbPath), { recursive: true });
 const app = await buildApp({
   db: openDb(dbPath),
   secureCookies: process.env.NODE_ENV === "production",
+  trustProxy: Number(process.env.TRUST_PROXY ?? 0),
+  ...(process.env.STATIC_DIR ? { staticDir: process.env.STATIC_DIR } : {}),
   logger: true,
 });
 
