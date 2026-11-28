@@ -1,6 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { beforeEach, describe, expect, it } from "vitest";
 import { buildApp } from "../src/app.js";
+import { AuthStore } from "../src/auth/store.js";
 import { openDb, type Db } from "../src/db.js";
 
 let db: Db;
@@ -8,18 +9,19 @@ let app: FastifyInstance;
 let frodo: string;
 let sam: string;
 
-async function signUp(email: string): Promise<string> {
-  const res = await app.inject({ method: "POST", url: "/api/auth/signup", payload: { email, password: "long enough" } });
-  const c = res.cookies.find((c) => c.name === "session");
-  if (!c) throw new Error("no session cookie");
-  return `session=${c.value}`;
+/** A signed-in user's session cookie. Skips signup so the tests don't spend time hashing passwords. */
+function signedIn(email: string): string {
+  const auth = new AuthStore(db, Date.now);
+  const user = auth.createUser(email, "not a real hash");
+  if (!user) throw new Error("email taken");
+  return `session=${auth.createSession(user.id)}`;
 }
 
 beforeEach(async () => {
   db = openDb(":memory:");
   app = await buildApp({ db });
-  frodo = await signUp("frodo@shire.example");
-  sam = await signUp("sam@shire.example");
+  frodo = signedIn("frodo@shire.example");
+  sam = signedIn("sam@shire.example");
 });
 
 const call = (method: "GET" | "POST" | "PUT" | "DELETE", url: string, cookie?: string, payload?: object) =>
