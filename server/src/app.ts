@@ -5,6 +5,8 @@ import Fastify, { type FastifyInstance } from "fastify";
 import { authRoutes } from "./auth/routes.js";
 import { AuthStore } from "./auth/store.js";
 import type { Db } from "./db.js";
+import { worldRoutes } from "./worlds/routes.js";
+import { WorldStore } from "./worlds/store.js";
 
 export type AppOptions = {
   db: Db;
@@ -29,11 +31,10 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
 
   app.get("/api/health", async () => ({ status: "ok" }));
 
-  await app.register(authRoutes, {
-    prefix: "/api/auth",
-    store: new AuthStore(opts.db, opts.now ?? Date.now),
-    secureCookies: opts.secureCookies ?? false,
-  });
+  const now = opts.now ?? Date.now;
+  const auth = new AuthStore(opts.db, now);
+  await app.register(authRoutes, { prefix: "/api/auth", store: auth, secureCookies: opts.secureCookies ?? false });
+  await app.register(worldRoutes, { prefix: "/api/worlds", auth, store: new WorldStore(opts.db, now) });
 
   if (opts.staticDir) {
     await app.register(fastifyStatic, {

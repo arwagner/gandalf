@@ -1,9 +1,13 @@
 import { Navigate, Route, Routes } from "react-router";
 import { useAuth } from "./auth";
 import { ChangePasswordPage } from "./pages/ChangePasswordPage";
-import { HomePage } from "./pages/HomePage";
+import { Layout } from "./Layout";
+import { EditElementPage, NewElementPage } from "./pages/ElementFormPage";
 import { LoginPage } from "./pages/LoginPage";
 import { SignupPage } from "./pages/SignupPage";
+import { EditWorldPage, NewWorldPage } from "./pages/WorldFormPage";
+import { WorldPage } from "./pages/WorldPage";
+import { WorldsPage } from "./pages/WorldsPage";
 
 export function App() {
   const { user } = useAuth();
@@ -14,7 +18,14 @@ export function App() {
     <Routes>
       {user ? (
         <>
-          <Route path="/" element={<HomePage user={user} />} />
+          <Route element={<Layout user={user} />}>
+            <Route path="/" element={<WorldsPage />} />
+            <Route path="/worlds/new" element={<NewWorldPage />} />
+            <Route path="/worlds/:worldId" element={<WorldPage />} />
+            <Route path="/worlds/:worldId/edit" element={<EditWorldPage />} />
+            <Route path="/worlds/:worldId/elements/new" element={<NewElementPage />} />
+            <Route path="/worlds/:worldId/elements/:elementId/edit" element={<EditElementPage />} />
+          </Route>
           <Route path="/account/password" element={<ChangePasswordPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </>

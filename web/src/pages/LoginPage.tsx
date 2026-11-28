@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { api } from "../api";
 import { useAuth } from "../auth";
-import { AuthForm, Field } from "./AuthForm";
+import { Field } from "../forms";
+import { AuthForm } from "./AuthForm";
 
 export function LoginPage() {
   const { setUser } = useAuth();

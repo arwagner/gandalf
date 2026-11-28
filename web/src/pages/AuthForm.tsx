@@ -1,75 +1,12 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import type { ComponentProps } from "react";
+import { FormCard } from "../forms";
 
-/** A card with a title, the form's fields, an error line and a submit button that disables while busy. */
-export function AuthForm({
-  title,
-  submitLabel,
-  onSubmit,
-  children,
-  footer,
-}: {
-  title: string;
-  submitLabel: string;
-  onSubmit: () => Promise<void>;
-  children: ReactNode;
-  footer?: ReactNode;
-}) {
-  const [error, setError] = useState<string>();
-  const [busy, setBusy] = useState(false);
-
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    setError(undefined);
-    setBusy(true);
-    try {
-      await onSubmit();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong. Try again.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
+/** A form card centred on its own page, for signing in and account settings. */
+export function AuthForm(props: Omit<ComponentProps<typeof FormCard>, "brand">) {
   return (
     <main className="auth">
-      <form className="card" onSubmit={handleSubmit}>
-        <p className="brand">Gandalf</p>
-        <h1>{title}</h1>
-        {children}
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
-        <button type="submit" disabled={busy}>
-          {submitLabel}
-        </button>
-        {footer && <div className="footer">{footer}</div>}
-      </form>
+      <FormCard brand {...props} />
     </main>
-  );
-}
-
-export function Field({
-  label,
-  type,
-  value,
-  onChange,
-  autoComplete,
-  minLength,
-}: {
-  label: string;
-  type: "email" | "password";
-  value: string;
-  onChange: (value: string) => void;
-  autoComplete: string;
-  minLength?: number;
-}) {
-  return (
-    <label>
-      {label}
-      <input type={type} value={value} onChange={(e) => onChange(e.target.value)} autoComplete={autoComplete} required {...(minLength ? { minLength } : {})} />
-    </label>
   );
 }
 

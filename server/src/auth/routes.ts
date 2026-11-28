@@ -23,6 +23,12 @@ const credentials = {
 
 type Credentials = { email: string; password: string };
 
+/** The signed-in user for this request, if any. */
+export function sessionUser(store: AuthStore, req: FastifyRequest): User | undefined {
+  const token = req.cookies[SESSION_COOKIE];
+  return token ? store.userForSession(token) : undefined;
+}
+
 const normalizeEmail = (email: string) => email.trim().toLowerCase();
 
 // Tight limits on the endpoints that check or set passwords.
@@ -43,10 +49,7 @@ export async function authRoutes(app: FastifyInstance, opts: AuthOptions): Promi
   }
 
   const sessionToken = (req: FastifyRequest) => req.cookies[SESSION_COOKIE];
-  const currentUser = (req: FastifyRequest) => {
-    const token = sessionToken(req);
-    return token ? store.userForSession(token) : undefined;
-  };
+  const currentUser = (req: FastifyRequest) => sessionUser(store, req);
 
   app.post<{ Body: Credentials }>("/signup", { schema: { body: credentials }, ...strictLimit }, async (req, reply) => {
     const user = store.createUser(normalizeEmail(req.body.email), await hashPassword(req.body.password));
