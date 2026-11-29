@@ -5,6 +5,7 @@ import { Layout } from "./Layout";
 import { EditElementPage, NewElementPage } from "./pages/ElementFormPage";
 import { LoginPage } from "./pages/LoginPage";
 import { SignupPage } from "./pages/SignupPage";
+import { EditTemplatePage, NewTemplatePage } from "./pages/TemplateFormPage";
 import { EditWorldPage, NewWorldPage } from "./pages/WorldFormPage";
 import { WorldPage } from "./pages/WorldPage";
 import { WorldsPage } from "./pages/WorldsPage";
@@ -25,6 +26,8 @@ export function App() {
             <Route path="/worlds/:worldId/edit" element={<EditWorldPage />} />
             <Route path="/worlds/:worldId/elements/new" element={<NewElementPage />} />
             <Route path="/worlds/:worldId/elements/:elementId/edit" element={<EditElementPage />} />
+            <Route path="/worlds/:worldId/templates/new" element={<NewTemplatePage />} />
+            <Route path="/worlds/:worldId/templates/:templateId/edit" element={<EditTemplatePage />} />
           </Route>
           <Route path="/account/password" element={<ChangePasswordPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

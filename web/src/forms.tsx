@@ -4,6 +4,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 export function FormCard({
   title,
   brand = false,
+  wide = false,
   submitLabel,
   onSubmit,
   children,
@@ -12,6 +13,8 @@ export function FormCard({
   title: string;
   /** Show the app's name above the title, for pages outside the signed-in layout. */
   brand?: boolean;
+  /** For forms with more in them than a few inputs. */
+  wide?: boolean;
   submitLabel: string;
   onSubmit: () => Promise<void>;
   children: ReactNode;
@@ -34,7 +37,7 @@ export function FormCard({
   }
 
   return (
-    <form className="card" onSubmit={handleSubmit}>
+    <form className={wide ? "card wide" : "card"} onSubmit={handleSubmit}>
       {brand && <p className="brand">Gandalf</p>}
       <h1>{title}</h1>
       {children}
@@ -51,7 +54,7 @@ export function FormCard({
   );
 }
 
-export function Field({
+export function TextInput({
   label,
   type = "text",
   value,

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, Outlet } from "react-router";
-import { api, type User } from "./api";
+import { api, type User, type World } from "./api";
 import { useAuth } from "./auth";
 import type { Loaded } from "./data";
 
@@ -43,4 +43,16 @@ export function WhenLoaded<T>({ loaded, children }: { loaded: Loaded<T>; childre
     );
   }
   return children(loaded.data);
+}
+
+/** Says that something inside a World is missing, with a way back to the World. */
+export function NotFound({ what, world }: { what: string; world: World }) {
+  return (
+    <div className="stack">
+      <p className="error" role="alert">
+        {what} not found.
+      </p>
+      <Link to={`/worlds/${world.id}`}>Back to {world.name}</Link>
+    </div>
+  );
 }

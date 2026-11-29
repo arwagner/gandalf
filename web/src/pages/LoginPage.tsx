@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { api } from "../api";
 import { useAuth } from "../auth";
-import { Field } from "../forms";
+import { TextInput } from "../forms";
 import { AuthForm } from "./AuthForm";
 
 export function LoginPage() {
@@ -23,8 +23,8 @@ export function LoginPage() {
         </>
       }
     >
-      <Field label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" />
-      <Field label="Password" type="password" value={password} onChange={setPassword} autoComplete="current-password" />
+      <TextInput label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" />
+      <TextInput label="Password" type="password" value={password} onChange={setPassword} autoComplete="current-password" />
     </AuthForm>
   );
 }

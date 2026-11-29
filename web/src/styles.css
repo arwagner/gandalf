@@ -80,3 +80,30 @@ button.danger {
   font: inherit; background: none; border: 1px solid var(--error); color: var(--error);
   border-radius: 8px; padding: 8px 14px; cursor: pointer; margin-top: 8px;
 }
+
+.card.wide { max-width: 720px; }
+.card h2 { margin: 8px 0 0; font-size: 1.1rem; }
+.stack.tight { gap: 8px; }
+.links { display: flex; gap: 16px; flex-wrap: wrap; }
+fieldset { margin: 0; border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+legend { font-weight: 600; padding: 0 4px; overflow-wrap: anywhere; }
+.checkboxes { gap: 6px; }
+label.checkbox { flex-direction: row; align-items: center; gap: 8px; font-weight: 400; }
+.field-settings { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; font-size: 0.85rem; }
+.field-settings label { flex: 1 1 140px; }
+.field-settings label.checkbox { flex: 0 0 auto; padding-bottom: 10px; }
+.field-settings input, .field-settings select { padding: 6px 8px; }
+.value-row, .template-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.value-row > input, .value-row > select, .value-row > textarea { flex: 1 1 200px; min-width: 0; }
+.template-row > span:first-child { font-weight: 500; flex: 1 1 auto; }
+.fact-row { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+.fact-row textarea { flex: 1 1 260px; min-width: 0; }
+.fact-row p { flex-basis: 100%; }
+.item-buttons { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.small-text { font-size: 0.85rem; }
+button.small, button.secondary {
+  font: inherit; background: var(--card); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; cursor: pointer;
+}
+button.small { padding: 6px 10px; line-height: 1; }
+button.secondary { padding: 8px 14px; align-self: flex-start; }

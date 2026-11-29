@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { api } from "../api";
 import { useAuth } from "../auth";
-import { Field } from "../forms";
+import { TextInput } from "../forms";
 import { AuthForm, MIN_PASSWORD } from "./AuthForm";
 
 export function ChangePasswordPage() {
@@ -36,8 +36,8 @@ export function ChangePasswordPage() {
       }}
       footer={<Link to="/">Cancel</Link>}
     >
-      <Field label="Current password" type="password" value={currentPassword} onChange={setCurrentPassword} autoComplete="current-password" />
-      <Field label="New password" type="password" value={newPassword} onChange={setNewPassword} autoComplete="new-password" minLength={MIN_PASSWORD} />
+      <TextInput label="Current password" type="password" value={currentPassword} onChange={setCurrentPassword} autoComplete="current-password" />
+      <TextInput label="New password" type="password" value={newPassword} onChange={setNewPassword} autoComplete="new-password" minLength={MIN_PASSWORD} />
       <p className="hint">At least {MIN_PASSWORD} characters. This signs you out everywhere else.</p>
     </AuthForm>
   );

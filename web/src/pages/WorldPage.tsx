@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router";
-import { KINDS, type Element } from "../api";
+import { api, type Element, type Template } from "../api";
 import { useWorld } from "../data";
 import { WhenLoaded } from "../Layout";
 
@@ -9,14 +9,20 @@ export function WorldPage() {
 
   return (
     <WhenLoaded loaded={loaded}>
-      {({ world, elements }) => (
+      {({ world, templates, elements }) => (
         <div className="stack">
           <Link to="/">← Your worlds</Link>
           <div className="title-row">
             <h1>{world.name}</h1>
-            <Link to={`/worlds/${world.id}/edit`}>Edit world</Link>
+            <span className="links">
+              <Link to={`/worlds/${world.id}/edit`}>Edit world</Link>
+              <a href={api.exportUrl(world.id)} download>
+                Download JSON
+              </a>
+            </span>
           </div>
           {world.description && <p className="description">{world.description}</p>}
+
           <div className="title-row">
             <h2>Elements</h2>
             <Link to={`/worlds/${world.id}/elements/new`} className="button">
@@ -26,9 +32,9 @@ export function WorldPage() {
           {elements.length === 0 ? (
             <p className="muted">No elements yet. Add the characters, locations, items and ideas that make up this world.</p>
           ) : (
-            groupByKind(elements).map(([kind, group]) => (
-              <section key={kind} aria-label={kind}>
-                <h3>{kind}</h3>
+            groupByTemplate(templates, elements).map(([key, heading, group]) => (
+              <section key={key} aria-label={heading}>
+                <h3>{heading}</h3>
                 <ul className="list">
                   {group.map((e) => (
                     <li key={e.id}>
@@ -39,13 +45,37 @@ export function WorldPage() {
               </section>
             ))
           )}
+
+          <div className="title-row">
+            <h2>Templates</h2>
+            <Link to={`/worlds/${world.id}/templates/new`} className="button">
+              Add template
+            </Link>
+          </div>
+          {templates.length === 0 ? (
+            <p className="muted">No templates. Add one to describe what a kind of element has, such as a Wizard's power.</p>
+          ) : (
+            <ul className="list" aria-label="Templates">
+              {templates.map((t) => (
+                <li key={t.id}>
+                  <Link to={`/worlds/${world.id}/templates/${t.id}/edit`}>{t.name}</Link>
+                  {t.description && <p className="muted">{t.description}</p>}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
     </WhenLoaded>
   );
 }
 
-/** The Kinds that have elements, in the fixed Kind order; the server already sorts elements by name. */
-function groupByKind(elements: Element[]) {
-  return KINDS.map((kind) => [kind, elements.filter((e) => e.kind === kind)] as const).filter(([, group]) => group.length > 0);
+/**
+ * The Templates that have Elements, in Template order, then the Elements using none. An Element appears under every
+ * Template it uses. The server already sorts both by name.
+ */
+function groupByTemplate(templates: Template[], elements: Element[]) {
+  const groups = templates.map((t) => [String(t.id), t.name, elements.filter((e) => e.templates.includes(t.id))] as const);
+  const unsorted = ["none", "No template", elements.filter((e) => e.templates.length === 0)] as const;
+  return [...groups, unsorted].filter(([, , group]) => group.length > 0);
 }

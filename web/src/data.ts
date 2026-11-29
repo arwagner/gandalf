@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api, ApiError, type Element, type World } from "./api";
+import { api, ApiError, type WorldContents } from "./api";
 
 export type Loaded<T> = { status: "loading" } | { status: "error"; message: string } | { status: "ok"; data: T };
 
@@ -30,8 +30,8 @@ function useLoaded<T>(key: string, load: () => Promise<T>): Loaded<T> {
 
 export const useWorlds = () => useLoaded("worlds", api.listWorlds);
 
-/** A world and its elements. A worldId that isn't a valid id loads as not found. */
-export function useWorld(worldId: number): Loaded<{ world: World; elements: Element[] }> {
+/** A world and everything in it. A worldId that isn't a valid id loads as not found. */
+export function useWorld(worldId: number): Loaded<WorldContents> {
   return useLoaded(`world ${worldId}`, () =>
     Number.isInteger(worldId) && worldId > 0 ? api.getWorld(worldId) : Promise.reject(new ApiError(404, "World not found.")),
   );

@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { api, MAX_DESCRIPTION, MAX_NAME, type Element, type World } from "../api";
 import { useWorld } from "../data";
 import { DeleteButton } from "../DeleteButton";
-import { Field, FormCard } from "../forms";
+import { FormCard, TextInput } from "../forms";
 import { WhenLoaded } from "../Layout";
 
 export function NewWorldPage() {
@@ -45,7 +45,7 @@ function WorldForm({ world, elements = [] }: { world?: World; elements?: Element
         </>
       }
     >
-      <Field label="Name" value={name} onChange={setName} maxLength={MAX_NAME} />
+      <TextInput label="Name" value={name} onChange={setName} maxLength={MAX_NAME} />
       <label>
         Description (optional)
         <textarea value={description} onChange={(e) => setDescription(e.target.value)} maxLength={MAX_DESCRIPTION} rows={4} />

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { api } from "../api";
 import { useAuth } from "../auth";
-import { Field } from "../forms";
+import { TextInput } from "../forms";
 import { AuthForm, MIN_PASSWORD } from "./AuthForm";
 
 export function SignupPage() {
@@ -21,8 +21,8 @@ export function SignupPage() {
         </span>
       }
     >
-      <Field label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" />
-      <Field label="Password" type="password" value={password} onChange={setPassword} autoComplete="new-password" minLength={MIN_PASSWORD} />
+      <TextInput label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" />
+      <TextInput label="Password" type="password" value={password} onChange={setPassword} autoComplete="new-password" minLength={MIN_PASSWORD} />
       <p className="hint">At least {MIN_PASSWORD} characters.</p>
     </AuthForm>
   );
