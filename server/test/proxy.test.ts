@@ -2,6 +2,9 @@ import { expect, it } from "vitest";
 import { buildApp } from "../src/app.js";
 import { openDb } from "../src/db.js";
 
+// Each attempt hashes a password at full strength, which can take seconds on a CI runner.
+const SLOW = 30_000;
+
 const attempts = async (trustProxy: number) => {
   const app = await buildApp({ db: openDb(":memory:"), trustProxy });
   const codes: number[] = [];
@@ -18,10 +21,10 @@ const attempts = async (trustProxy: number) => {
   return codes;
 };
 
-it("behind a trusted proxy, limits each client separately", async () => {
+it("behind a trusted proxy, limits each client separately", { timeout: SLOW }, async () => {
   expect(await attempts(1)).not.toContain(429);
 });
 
-it("without trusting the proxy, every client shares the proxy's limit", async () => {
+it("without trusting the proxy, every client shares the proxy's limit", { timeout: SLOW }, async () => {
   expect((await attempts(0)).at(-1)).toBe(429);
 });

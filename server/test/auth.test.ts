@@ -92,7 +92,8 @@ describe("login and logout", () => {
     expect((await me(cookie)).statusCode).toBe(401);
   });
 
-  it("rate-limits repeated login attempts", async () => {
+  // Each attempt hashes a password at full strength, which can take seconds on a CI runner.
+  it("rate-limits repeated login attempts", { timeout: 30_000 }, async () => {
     const codes: number[] = [];
     for (let i = 0; i < 11; i++) codes.push((await post("/login", { email: "gandalf@grey.example", password: "guess number " + i })).statusCode);
     expect(codes.at(-1)).toBe(429);
